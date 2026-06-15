@@ -1,0 +1,32 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: scorecard-backend
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb+srv://score:hyDrogenbond0204@cluster0.gyifnn5.mongodb.net/score?appName=Cluster0}
+      auto-index-creation: true
+
+jwt:
+  secret: ${JWT_SECRET:c2NvcmVjYXJkLWFwcC1zZWNyZXQta2V5LWNoYW5nZS1tZS1pbi1wcm9k}
+  expiration-ms: 86400000
+
+# Phase transition rules
+match:
+  # How long after the final ball before status auto-flips to COMPLETED.
+  auto-complete-after-ms: 900000   # 15 minutes per spec
+  # Scheduler interval to check for auto LIVE / COMPLETED transitions.
+  status-check-interval-ms: 30000
+
+admin:
+  default:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:admin123}
+
+logging:
+  level:
+    com.scorecard: INFO

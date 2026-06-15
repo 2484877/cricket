@@ -1,0 +1,89 @@
+#server:
+#  port: 8090
+#  servlet:
+#    context-path: /api
+#
+#spring:
+#  application:
+#    name: fantasy-cricket-backend
+#  data:
+#    mongodb:
+#      # Main app cluster (users, contests, teams, wallets, withdrawals)
+#      uri: ${MONGO_APP_URI:mongodb+srv://striker:hyDrogenbond0204@cluster0.isdqpou.mongodb.net/striker?appName=Cluster0}
+#      auto-index-creation: true
+#
+## Second cluster used only for cached scorecards
+#mongo:
+#  scorecard:
+#    uri: ${MONGO_SCORE_URI:mongodb+srv://score:hyDrogenbond0204@cluster0.gyifnn5.mongodb.net/score?appName=Cluster0}
+#    database: fantasy_scorecards
+#
+## JWT
+#jwt:
+#  secret: ${JWT_SECRET:ZmFudGFzeS1jcmlja2V0LXNlY3JldC1jaGFuZ2UtbWUtaW4tcHJvZC0xMjM0NTY3ODkw}
+#  expiration-ms: 86400000   # 24 hours
+#
+## Cricket API (CricAPI - free tier: https://cricapi.com/)
+#cricket:
+#  api:
+#    base-url: https://api.cricapi.com/v1
+#    key: ${CRICKET_API_KEY:9ddf3e4b-65d9-4f14-b347-0a4e989148fd}
+#  poll:
+#    # Every 30 seconds, per spec
+#    interval-ms: 30000
+#
+## Prize distribution rules (per 1000 users in a contest)
+#prize:
+#  rule:
+#    pool-size: 1000
+#    tier1:
+#      count: 50
+#      total-real-money: 450
+#    tier2:
+#      count: 50
+#      total-real-money: 225
+#    tier3:
+#      count: 100
+#      total-real-money: 100
+#    consolation-game-coins: 10
+#  conversion:
+#    game-coins-per-rupee: 100
+#
+#logging:
+#  level:
+#    com.fantasy.cricket: INFO
+#    org.springframework.security: INFO
+#
+#
+#------------------------------------------
+
+server:
+  port: 8090
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: fantasy-cricket-backend
+  data:
+    mongodb:
+      uri: ${MONGO_APP_URI:mongodb+srv://striker:hyDrogenbond0204@cluster0.isdqpou.mongodb.net/striker?appName=Cluster0}
+      auto-index-creation: true
+
+# JWT
+jwt:
+  secret: ${JWT_SECRET:ZmFudGFzeS1jcmlja2V0LXNlY3JldC1jaGFuZ2UtbWUtaW4tcHJvZC0xMjM0NTY3ODkw}
+  expiration-ms: 86400000   # 24 hours
+
+# Scorecard service (the source of truth for matches & live state)
+score:
+  api:
+    base-url: ${SCORE_API_URL:http://localhost:8081/api}
+  poll:
+    interval-ms: 30000          # live tick (active matches)
+    full-sync-ms: 300000        # full match list refresh (every 5 min)
+
+# Wallet conversions
+prize:
+  conversion:
+    game-coins-per-rupee: 100
